@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard | Astrofy Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .leaderboard-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .leader-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+            margin-top: 30px;
+        }
+
+        .leader-row {
+            transition: 0.3s;
+            animation: fadeInRight 0.5s ease-out backwards;
+        }
+
+        .leader-row:hover {
+            transform: scale(1.02);
+        }
+
+        .leader-cell {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .leader-cell:first-child {
+            border-radius: 10px 0 0 10px;
+            width: 80px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--secondary-neon);
+        }
+
+        .leader-cell:last-child {
+            border-radius: 0 10px 10px 0;
+            text-align: right;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-neon);
+        }
+
+        .top-1 { background: rgba(255, 215, 0, 0.1) !important; border-color: gold !important; }
+        .top-2 { background: rgba(192, 192, 192, 0.1) !important; border-color: silver !important; }
+        .top-3 { background: rgba(205, 127, 50, 0.1) !important; border-color: #cd7f32 !important; }
+
+        .rank-badge {
+            width: 35px;
+            height: 35px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .user-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="nebula-bg">
+    <div id="particles-js"></div>
+    <div id="custom-cursor"></div>
+
+    <div class="leaderboard-container">
+        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 30px;">
+            <a href="dashboard.html" style="color: white; font-size: 1.5rem;"><i class="fas fa-arrow-left"></i></a>
+            <h1 class="orbitron neon-text" style="margin: 0;">GALACTIC RANKINGS</h1>
+        </div>
+
+        <div class="glass-card" style="padding: 10px; margin-bottom: 20px;">
+            <p style="text-align: center; color: var(--text-dim); font-size: 0.9rem;">The top explorers across the known universe based on accumulated XP.</p>
+        </div>
+
+        <table class="leader-table" id="leaderboard-body">
+            <!-- Ranks will be injected -->
+        </table>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="js/particles-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            renderLeaderboard();
+
+            // Cursor
+            const cursor = document.getElementById('custom-cursor');
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+        });
+
+        function renderLeaderboard() {
+            const users = JSON.parse(localStorage.getItem('astro_users')) || [];
+            // Sort by XP
+            users.sort((a, b) => b.xp - a.xp);
+
+            const container = document.getElementById('leaderboard-body');
+            container.innerHTML = '';
+
+            users.forEach((user, index) => {
+                const rank = index + 1;
+                const row = document.createElement('tr');
+                row.className = `leader-row ${rank <= 3 ? 'top-' + rank : ''}`;
+                row.style.animationDelay = (index * 0.1) + 's';
+
+                row.innerHTML = `
+                    <td class="leader-cell">
+                        <div class="rank-badge">${rank}</div>
+                    </td>
+                    <td class="leader-cell">
+                        <div class="user-meta">
+                            <div class="user-avatar">${user.username[0].toUpperCase()}</div>
+                            <div>
+                                <div class="orbitron" style="font-size: 1.1rem;">${user.username.toUpperCase()}</div>
+                                <div style="font-size: 0.8rem; color: var(--text-dim);">Level ${user.level} Explorer</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="leader-cell">
+                        <div style="font-size: 1.2rem;">${user.xp.toLocaleString()}</div>
+                        <div style="font-size: 0.7rem; color: var(--text-dim);">TOTAL XP</div>
+                    </td>
+                `;
+                container.appendChild(row);
+            });
+
+            if (users.length === 0) {
+                container.innerHTML = '<tr><td colspan="3" style="text-align:center; padding: 50px;">No explorers found in this sector yet.</td></tr>';
+            }
+        }
+    </script>
+</body>
+</html>

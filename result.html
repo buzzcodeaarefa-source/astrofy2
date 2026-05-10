@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astrofy - Mission Results</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        .result-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .result-header {
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .stat-card:hover::after {
+            left: 100%;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            color: var(--primary-neon);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .accuracy-ring {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .accuracy-ring svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .accuracy-ring circle {
+            fill: none;
+            stroke-width: 10;
+            stroke-linecap: round;
+        }
+
+        .accuracy-ring circle.bg {
+            stroke: rgba(255, 255, 255, 0.1);
+        }
+
+        .accuracy-ring circle.progress {
+            stroke: var(--primary-neon);
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 2s ease-out;
+        }
+
+        .accuracy-text {
+            position: absolute;
+            font-size: 2rem;
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+        }
+
+        .action-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .mission-status {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .status-success { color: #00ff88; }
+        .status-fail { color: #ff4b2b; }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="nebula-bg">
+    <div id="particles-js"></div>
+    <div id="custom-cursor"></div>
+
+    <div class="result-container">
+        <div class="result-header">
+            <h1 class="orbitron neon-text" style="font-size: 3rem;">MISSION COMPLETE</h1>
+            <p id="mission-subject" class="rajdhani" style="font-size: 1.5rem; color: var(--accent-blue);">ASTROPHYSICS | LEVEL 1</p>
+        </div>
+
+        <div class="glass-card stat-card" style="margin-bottom: 30px;">
+            <div id="mission-status" class="mission-status">MISSION SUCCESSFUL</div>
+            <div class="accuracy-ring">
+                <svg viewBox="0 0 160 160">
+                    <circle class="bg" cx="80" cy="80" r="70"></circle>
+                    <circle class="progress" id="accuracy-progress" cx="80" cy="80" r="70"></circle>
+                </svg>
+                <div class="accuracy-text" id="accuracy-val">0%</div>
+            </div>
+            <p id="feedback-text" style="color: rgba(255,255,255,0.8);">Excellent navigation through the cosmos, Commander!</p>
+        </div>
+
+        <div class="stat-grid">
+            <div class="glass-card stat-card">
+                <div class="stat-value" id="score-val">0</div>
+                <div class="stat-label">Mission Score</div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-value" id="xp-val">0</div>
+                <div class="stat-label">XP Gained</div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-value" id="coins-val">0</div>
+                <div class="stat-label">Star Coins</div>
+            </div>
+        </div>
+
+        <div class="action-btns">
+            <button onclick="location.href='quiz.html'" class="btn btn-primary orbitron">REPLAY MISSION</button>
+            <button onclick="location.href='subjects.html'" class="btn btn-secondary orbitron">NEW SUBJECT</button>
+            <button onclick="location.href='dashboard.html'" class="btn btn-secondary orbitron">DASHBOARD</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="js/particles-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            const result = JSON.parse(localStorage.getItem('last_quiz_result'));
+            
+            if (!result) {
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            // Populate data
+            document.getElementById('mission-subject').textContent = `${result.subject.toUpperCase()} | LEVEL ${result.level}`;
+            document.getElementById('score-val').textContent = result.score;
+            document.getElementById('xp-val').textContent = result.xpGained;
+            document.getElementById('coins-val').textContent = Math.floor(result.score / 5);
+            document.getElementById('accuracy-val').textContent = result.accuracy + '%';
+
+            // Status & Feedback
+            const statusEl = document.getElementById('mission-status');
+            const feedbackEl = document.getElementById('feedback-text');
+            
+            if (result.accuracy >= 70) {
+                statusEl.textContent = 'MISSION SUCCESSFUL';
+                statusEl.className = 'mission-status status-success';
+                feedbackEl.textContent = 'Excellent navigation through the cosmos, Commander! New levels may be unlocked.';
+            } else {
+                statusEl.textContent = 'MISSION FAILED';
+                statusEl.className = 'mission-status status-fail';
+                feedbackEl.textContent = 'Critical errors detected. You need 70% accuracy to clear this level. Try again!';
+            }
+
+            // Animate ring
+            const circle = document.getElementById('accuracy-progress');
+            const radius = circle.r.baseVal.value;
+            const circumference = 2 * Math.PI * radius;
+            const offset = circumference - (result.accuracy / 100 * circumference);
+            
+            setTimeout(() => {
+                circle.style.strokeDashoffset = offset;
+            }, 500);
+
+            // Cursor effect
+            const cursor = document.getElementById('custom-cursor');
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+        });
+    </script>
+</body>
+</html>

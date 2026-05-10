@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilot Profile | Astrofy Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .profile-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, var(--primary-neon), var(--accent-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-family: 'Orbitron', sans-serif;
+            border: 4px solid var(--glass-border);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .profile-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .detail-card {
+            padding: 25px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .detail-value {
+            font-size: 2rem;
+            color: var(--secondary-neon);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 10px;
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .achievement-card {
+            padding: 20px;
+            text-align: center;
+            opacity: 0.5;
+            filter: grayscale(1);
+            transition: 0.3s;
+        }
+
+        .achievement-card.unlocked {
+            opacity: 1;
+            filter: grayscale(0);
+            border-color: var(--primary-neon);
+        }
+
+        .achievement-card i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: gold;
+        }
+
+        .achievement-card p {
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="nebula-bg">
+    <div id="particles-js"></div>
+    <div id="custom-cursor"></div>
+
+    <div class="profile-container">
+        <div style="margin-bottom: 30px;">
+            <a href="dashboard.html" style="color: white; font-size: 1.2rem; text-decoration: none;"><i class="fas fa-arrow-left"></i> BACK TO BRIDGE</a>
+        </div>
+
+        <div class="profile-header">
+            <div class="profile-avatar" id="profile-avatar">E</div>
+            <div class="profile-info">
+                <h1 class="orbitron neon-text" id="profile-username">EXPLORER</h1>
+                <p class="rajdhani" style="font-size: 1.2rem; color: var(--accent-blue);">RANK: <span id="rank-name">NOVICE PILOT</span> (Level <span id="profile-level">1</span>)</p>
+            </div>
+        </div>
+
+        <div class="profile-grid">
+            <div class="glass-card detail-card" style="animation-delay: 0.1s;">
+                <div class="detail-value" id="stats-xp">0</div>
+                <div class="stat-label">COSMIC EXPERIENCE</div>
+            </div>
+            <div class="glass-card detail-card" style="animation-delay: 0.2s;">
+                <div class="detail-value" id="stats-accuracy">0%</div>
+                <div class="stat-label">MISSION ACCURACY</div>
+            </div>
+            <div class="glass-card detail-card" style="animation-delay: 0.3s;">
+                <div class="detail-value" id="stats-quizzes">0</div>
+                <div class="stat-label">MISSIONS COMPLETED</div>
+            </div>
+            <div class="glass-card detail-card" style="animation-delay: 0.4s;">
+                <div class="detail-value" id="stats-coins">0</div>
+                <div class="stat-label">STAR COINS</div>
+            </div>
+        </div>
+
+        <div class="glass-card" style="padding: 30px;">
+            <h2 class="orbitron" style="margin-bottom: 25px; color: var(--accent-blue);">ACHIEVEMENTS</h2>
+            <div class="achievement-grid">
+                <div class="glass-card achievement-card" id="ach-first">
+                    <i class="fas fa-rocket"></i>
+                    <p>First Flight</p>
+                </div>
+                <div class="glass-card achievement-card" id="ach-level5">
+                    <i class="fas fa-award"></i>
+                    <p>Elite Pilot (Lvl 5)</p>
+                </div>
+                <div class="glass-card achievement-card" id="ach-perfect">
+                    <i class="fas fa-check-double"></i>
+                    <p>Perfect Mission</p>
+                </div>
+                <div class="glass-card achievement-card" id="ach-rich">
+                    <i class="fas fa-gem"></i>
+                    <p>Coin Collector</p>
+                </div>
+                <div class="glass-card achievement-card" id="ach-master">
+                    <i class="fas fa-crown"></i>
+                    <p>Grand Master</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="js/particles-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            const user = getCurrentUser();
+            if (!user) return;
+
+            // Basic Data
+            document.getElementById('profile-username').textContent = user.username.toUpperCase();
+            document.getElementById('profile-avatar').textContent = user.username[0].toUpperCase();
+            document.getElementById('profile-level').textContent = user.level;
+            document.getElementById('stats-xp').textContent = user.xp.toLocaleString();
+            document.getElementById('stats-accuracy').textContent = user.accuracy + '%';
+            document.getElementById('stats-quizzes').textContent = user.quizzesPlayed || 0;
+            document.getElementById('stats-coins').textContent = user.coins.toLocaleString();
+
+            // Rank Name
+            const ranks = ["Novice Pilot", "Space Cadet", "Star Commander", "Galaxy Legend", "Universal Master"];
+            const rankIdx = Math.min(Math.floor(user.level / 2), ranks.length - 1);
+            document.getElementById('rank-name').textContent = ranks[rankIdx].toUpperCase();
+
+            // Achievements Logic
+            if (user.quizzesPlayed > 0) document.getElementById('ach-first').classList.add('unlocked');
+            if (user.level >= 5) document.getElementById('ach-level5').classList.add('unlocked');
+            if (user.accuracy >= 95 && user.quizzesPlayed > 0) document.getElementById('ach-perfect').classList.add('unlocked');
+            if (user.coins >= 1000) document.getElementById('ach-rich').classList.add('unlocked');
+            if (user.level >= 10) document.getElementById('ach-master').classList.add('unlocked');
+
+            // Cursor
+            const cursor = document.getElementById('custom-cursor');
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+        });
+    </script>
+</body>
+</html>

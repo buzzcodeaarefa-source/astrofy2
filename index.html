@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astrofy Quiz | Futuristic Space Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div id="particles-js"></div>
+    <div id="custom-cursor"></div>
+
+    <section class="full-screen flex-center" id="splash-screen">
+        <div class="glass-card text-center fade-in-up" style="padding: 4rem;">
+            <div class="cosmic-loader" style="margin: 0 auto 2rem;"></div>
+            <h1 class="glowing-text orbitron" style="font-size: 3rem; margin-bottom: 1rem;">ASTROFY QUIZ</h1>
+            <p class="typewriter" style="font-size: 1.2rem; color: var(--text-dim);">INITIATING COSMIC PROTOCOLS...</p>
+            <div style="margin-top: 3rem;">
+                <a href="login.html" class="btn-neon">Enter Galaxy</a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="position: fixed; bottom: 0; width: 100%;">
+        <div class="footer-glow">
+            ✨ Created By Aarefa Rizwan ✨
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="js/particles-config.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // GSAP Entrance
+        gsap.from(".glass-card", { duration: 1.5, opacity: 0, y: 100, ease: "power4.out" });
+    </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Astrofy Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .settings-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .settings-section {
+            margin-bottom: 30px;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--primary-neon);
+        }
+
+        .setting-info p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(255,255,255,0.1);
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px; width: 18px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: var(--secondary-neon); }
+        input:checked + .slider:before { transform: translateX(26px); }
+
+        .danger-zone {
+            border: 1px solid rgba(255, 75, 43, 0.3);
+            background: rgba(255, 75, 43, 0.05);
+        }
+
+        .btn-danger {
+            background: #ff4b2b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .btn-danger:hover {
+            background: #ff2b00;
+            box-shadow: 0 0 15px rgba(255, 75, 43, 0.5);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="nebula-bg">
+    <div id="particles-js"></div>
+    <div id="custom-cursor"></div>
+
+    <div class="settings-container">
+        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 30px;">
+            <a href="dashboard.html" style="color: white; font-size: 1.5rem;"><i class="fas fa-arrow-left"></i></a>
+            <h1 class="orbitron neon-text" style="margin: 0;">CONTROL CENTER</h1>
+        </div>
+
+        <div class="glass-card settings-section">
+            <h2 class="orbitron" style="font-size: 1rem; margin-bottom: 20px; color: var(--accent-blue);">PREFERENCES</h2>
+            
+            <div class="setting-item">
+                <div class="setting-info">
+                    <h3>Sound Effects</h3>
+                    <p>Enable cosmic audio cues during quiz</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="sound-toggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <h3>Visual Effects</h3>
+                    <p>Enable particle nebula and animations</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="effects-toggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="glass-card settings-section">
+            <h2 class="orbitron" style="font-size: 1rem; margin-bottom: 20px; color: var(--accent-blue);">PROFILE</h2>
+            
+            <div class="setting-item">
+                <div class="setting-info">
+                    <h3>Display Name</h3>
+                    <p id="current-name-display">Explorer</p>
+                </div>
+                <button class="btn btn-secondary" onclick="changeName()" style="padding: 5px 15px; font-size: 0.8rem;">EDIT</button>
+            </div>
+        </div>
+
+        <div class="glass-card settings-section danger-zone">
+            <h2 class="orbitron" style="font-size: 1rem; margin-bottom: 20px; color: #ff4b2b;">DANGER ZONE</h2>
+            
+            <div class="setting-item">
+                <div class="setting-info">
+                    <h3>Reset Progress</h3>
+                    <p>Wipe all XP, levels, and cosmic coins</p>
+                </div>
+                <button class="btn-danger" onclick="resetProgress()">RESET</button>
+            </div>
+        </div>
+
+        <div style="text-align: center; color: rgba(255,255,255,0.4); font-size: 0.8rem; margin-top: 50px;">
+            <p>Astrofy Quiz Engine v1.2.0</p>
+            <p>Created with ✨ by Aarefa Rizwan</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="js/particles-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('current-name-display').textContent = user.username;
+            }
+
+            // Load saved settings
+            const soundEnabled = localStorage.getItem('astro_sound') !== 'false';
+            document.getElementById('sound-toggle').checked = soundEnabled;
+
+            document.getElementById('sound-toggle').addEventListener('change', (e) => {
+                localStorage.setItem('astro_sound', e.target.checked);
+                if (!e.target.checked) {
+                    SoundManager.stopAmbience();
+                } else {
+                    SoundManager.startAmbience();
+                }
+            });
+
+            // Particles toggle
+            const effectsEnabled = localStorage.getItem('astro_effects') !== 'false';
+            document.getElementById('effects-toggle').checked = effectsEnabled;
+            
+            document.getElementById('effects-toggle').addEventListener('change', (e) => {
+                localStorage.setItem('astro_effects', e.target.checked);
+                location.reload(); // Reload to apply particles change
+            });
+
+            // Cursor
+            const cursor = document.getElementById('custom-cursor');
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+        });
+
+        function changeName() {
+            const newName = prompt("Enter your new Cosmic ID:");
+            if (newName && newName.trim().length >= 3) {
+                const user = getCurrentUser();
+                user.username = newName.trim();
+                saveUser(user);
+                document.getElementById('current-name-display').textContent = user.username;
+                alert("ID Updated, Commander!");
+            }
+        }
+
+        function resetProgress() {
+            if (confirm("WARNING: This will erase all your achievements and progress. Are you sure?")) {
+                const user = getCurrentUser();
+                user.xp = 0;
+                user.level = 1;
+                user.coins = 100;
+                user.unlockedLevels = [1];
+                user.accuracy = 100;
+                user.quizzesPlayed = 0;
+                saveUser(user);
+                location.reload();
+            }
+        }
+
+        function saveUser(user) {
+            localStorage.setItem('astro_current_user', JSON.stringify(user));
+            // Update in users list
+            const users = JSON.parse(localStorage.getItem('astro_users')) || [];
+            const idx = users.findIndex(u => u.username === user.username);
+            if (idx !== -1) {
+                users[idx] = user;
+                localStorage.setItem('astro_users', JSON.stringify(users));
+            }
+        }
+    </script>
+</body>
+</html>
